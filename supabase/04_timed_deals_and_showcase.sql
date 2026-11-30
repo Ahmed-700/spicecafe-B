@@ -78,8 +78,10 @@ alter table public.settings add column if not exists showcase_effect text not nu
 alter table public.settings add column if not exists showcase_seconds int not null default 5;
 alter table public.settings drop constraint if exists settings_showcase_effect_check;
 alter table public.settings add constraint settings_showcase_effect_check check (showcase_effect in ('fade', 'slide', 'zoom'));
+-- how long each photo stays on screen: 2–5 seconds (anything saved outside that is brought into range)
 alter table public.settings drop constraint if exists settings_showcase_seconds_check;
-alter table public.settings add constraint settings_showcase_seconds_check check (showcase_seconds between 3 and 10);
+update public.settings set showcase_seconds = least(5, greatest(2, showcase_seconds)) where showcase_seconds not between 2 and 5;
+alter table public.settings add constraint settings_showcase_seconds_check check (showcase_seconds between 2 and 5);
 
 -- Security: everyone can read the showcase, only the OWNER can change it.
 alter table public.home_showcase enable row level security;
