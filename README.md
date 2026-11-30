@@ -15,8 +15,9 @@ In your Supabase project, open **SQL Editor → New query** and run these files 
 | 1 | `supabase/01_schema.sql` | Tables, security rules (RLS), order and pricing functions, the `menu-images` storage bucket, realtime for orders |
 | 2 | `supabase/02_seed.sql` | The full menu (17 categories, 79 items, 136 sizes/prices), add-ons and cafe settings. The last line prints the counts. |
 | 3 | `supabase/03_create_owner.sql` | Makes your login the OWNER. First create the user under **Authentication → Users → Add user** (tick *Auto Confirm*), then put that email in the file and run it. |
+| 4 | `supabase/04_timed_deals_and_showcase.sql` | Deal hours (e.g. lunch deal 12–4 PM), the **Happy Hour Deals** category and the home page **showcase** (rotating hero card). Run it on existing databases too, **before** deploying the website update that uses it. |
 
-You can run all three again safely. The seed only adds missing rows and never overwrites prices you changed in the admin panel.
+You can run all four again safely. The seed only adds missing rows and never overwrites prices you changed in the admin panel.
 
 ## Supabase dashboard settings
 
