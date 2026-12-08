@@ -18,6 +18,7 @@ In your Supabase project, open **SQL Editor → New query** and run these files 
 | 4 | `supabase/04_timed_deals_and_showcase.sql` | Deal hours (e.g. lunch deal 12–4 PM), the **Happy Hour Deals** category and the home page **showcase** (rotating hero card). Run it on existing databases too, **before** deploying the website update that uses it. |
 | 5 | `supabase/05_settings_photo_columns.sql` | Adds the logo / home photo columns (missing in databases created from an early `01_schema.sql`, which made those uploads fail with *"Could not find the 'logo_url' column"*) and an optional postal code. |
 | 6 | `supabase/06_account_access.sql` | Who can open **My Account** (change password) in the admin panel: `staff_members.can_manage_account`. Put the allowed login emails in the file before running it. Change it later in Table Editor → `staff_members` (only the dashboard can change it). |
+| 7 | `supabase/07_logo_size_and_dark_logo.sql` | Logo size in the website header (Small / Medium / Large / Extra large, chosen in Cafe Settings) and an optional dark-mode logo. Until it's run the site uses Medium and the normal logo. |
 
 You can run all of them again safely. The seed only adds missing rows and never overwrites prices you changed in the admin panel.
 

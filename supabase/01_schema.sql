@@ -183,6 +183,11 @@ create table if not exists public.settings (
 -- (for databases created before these columns existed)
 alter table public.settings add column if not exists logo_url text;
 alter table public.settings add column if not exists hero_image_url text;
+-- logo size in the website header, and an optional dark-mode logo (see 07)
+alter table public.settings add column if not exists logo_size text not null default 'md';
+alter table public.settings drop constraint if exists settings_logo_size_check;
+alter table public.settings add constraint settings_logo_size_check check (logo_size in ('sm', 'md', 'lg', 'xl'));
+alter table public.settings add column if not exists logo_dark_url text;
 
 -- Admin accounts. Login itself is Supabase Auth (auth.users); this table says
 -- who is staff and with which role.
